@@ -1,9 +1,9 @@
 {
 	"id": "autotitle",
 	"name": "AutoTitle",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"minAppVersion": "0.15.0",
-	"description": "Automatically generate titles for Obsidian notes using OpenAI models.",
+	"description": "Automatically generate titles for your notes using OpenAI models.",
 	"author": "zaharenok",
 	"authorUrl": "https://github.com/zaharenok",
 	"fundingUrl": "https://github.com/sponsors/zaharenok",
