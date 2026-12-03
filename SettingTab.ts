@@ -15,8 +15,6 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     containerEl.empty();
 
-    new Setting(containerEl).setName('General').setHeading();
-
     // OpenAI API Key
     new Setting(containerEl)
       .setName('OpenAI API Key')
