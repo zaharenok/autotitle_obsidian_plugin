@@ -321,7 +321,7 @@ export default class AutoTitlePlugin extends Plugin {
     // Create popup notification with manual trigger button
     const notice = new Notice('', 5000);
     const noticeEl = notice.noticeEl;
-    noticeEl.innerHTML = '';
+    noticeEl.empty();
     
     const texts = this.getLocalizedTexts();
     

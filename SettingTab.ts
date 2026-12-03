@@ -182,12 +182,10 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     // Duplication Handling Section
     containerEl.createEl('h3', { text: 'Duplication Handling' });
-    
-    const duplicationInfo = containerEl.createDiv();
-    duplicationInfo.innerHTML = `
-      <p>This plugin prevents duplicate titles from appearing both in the note title and content. 
-      Use the commands below to fix existing notes with duplicate titles.</p>
-    `;
+
+    containerEl.createEl('p', {
+      text: 'This plugin prevents duplicate titles from appearing both in the note title and content. Use the commands below to fix existing notes with duplicate titles.'
+    });
     
     const duplicationButtons = containerEl.createDiv();
     duplicationButtons.style.display = 'flex';
@@ -206,11 +204,9 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     // Excluded Notes section
     containerEl.createEl('h3', { text: 'Excluded Notes' });
-    const excludedInfo = containerEl.createDiv();
-    excludedInfo.innerHTML = `
-      <p>Add note names (without extension) that should never trigger auto-generation. 
-      For example: "HOME", "Daily Notes", "Template"</p>
-    `;
+    containerEl.createEl('p', {
+      text: 'Add note names (without extension) that should never trigger auto-generation. For example: "HOME", "Daily Notes", "Template"'
+    });
     
     new Setting(containerEl)
       .setName('Excluded Notes')
@@ -233,11 +229,9 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     // Reset rejected files section
     containerEl.createEl('h3', { text: 'Auto-generation Control' });
-    const rejectedInfo = containerEl.createDiv();
-    rejectedInfo.innerHTML = `
-      <p>When you reject title suggestions, those notes are remembered and won't show auto-generation prompts again. 
-      Use the button below to reset this list and allow auto-generation for all notes again.</p>
-    `;
+    containerEl.createEl('p', {
+      text: "When you reject title suggestions, those notes are remembered and won't show auto-generation prompts again. Use the button below to reset this list and allow auto-generation for all notes again."
+    });
     
     const resetRejectedDiv = containerEl.createDiv();
     resetRejectedDiv.style.marginTop = '10px';
@@ -260,27 +254,34 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     // Info
     containerEl.createEl('h3', { text: 'Usage' });
-    const infoDiv = containerEl.createDiv();
-    infoDiv.innerHTML = `
-      <p><strong>Hotkeys:</strong></p>
-      <ul>
-        <li><code>Ctrl+Shift+H</code> – Generate a title for the current note</li>
-        <li><code>Ctrl+Shift+Alt+H</code> – Generate title without confirmation</li>
-      </ul>
-      <p><strong>How to use:</strong></p>
-      <ul>
-        <li>Enter your OpenAI API key in the settings</li>
-        <li>Choose your preferred trigger mode:</li>
-        <ul>
-          <li><strong>Manual:</strong> Use hotkey only</li>
-          <li><strong>Semi-auto:</strong> Shows button after typing pause</li>
-          <li><strong>Auto:</strong> Generates after typing pause</li>
-        </ul>
-        <li>Write text in your note</li>
-        <li>Generate title using hotkey or automatic suggestion</li>
-        <li>Confirm or reject the suggested title</li>
-      </ul>
-    `;
+
+    containerEl.createEl('p').createEl('strong', { text: 'Hotkeys:' });
+    const hotkeysList = containerEl.createEl('ul');
+    const manualHotkey = hotkeysList.createEl('li');
+    manualHotkey.createEl('code', { text: 'Ctrl+Shift+H' });
+    manualHotkey.appendText(' – Generate a title for the current note');
+    const altHotkey = hotkeysList.createEl('li');
+    altHotkey.createEl('code', { text: 'Ctrl+Shift+Alt+H' });
+    altHotkey.appendText(' – Generate title without confirmation');
+
+    containerEl.createEl('p').createEl('strong', { text: 'How to use:' });
+    const usageList = containerEl.createEl('ul');
+    usageList.createEl('li', { text: 'Enter your OpenAI API key in the settings' });
+    const triggerModeItem = usageList.createEl('li');
+    triggerModeItem.appendText('Choose your preferred trigger mode:');
+    const triggerModeList = triggerModeItem.createEl('ul');
+    const manualMode = triggerModeList.createEl('li');
+    manualMode.createEl('strong', { text: 'Manual:' });
+    manualMode.appendText(' Use hotkey only');
+    const semiAutoMode = triggerModeList.createEl('li');
+    semiAutoMode.createEl('strong', { text: 'Semi-auto:' });
+    semiAutoMode.appendText(' Shows button after typing pause');
+    const autoMode = triggerModeList.createEl('li');
+    autoMode.createEl('strong', { text: 'Auto:' });
+    autoMode.appendText(' Generates after typing pause');
+    usageList.createEl('li', { text: 'Write text in your note' });
+    usageList.createEl('li', { text: 'Generate title using hotkey or automatic suggestion' });
+    usageList.createEl('li', { text: 'Confirm or reject the suggested title' });
 
     // Support Section
     containerEl.createEl('h3', { text: 'Support the Developer' });
@@ -319,7 +320,22 @@ export class AutoTitleSettingTab extends PluginSettingTab {
     coffeeLink.style.display = 'inline-block';
     coffeeLink.style.minWidth = 'fit-content';
     coffeeLink.setAttribute('target', '_blank');
-    
+
+    const skoolLink = supportDiv.createEl('a', {
+      text: '🎓 Skool Community',
+      href: 'https://www.skool.com/ai-pays-my-bills-7018'
+    });
+    skoolLink.style.textDecoration = 'none';
+    skoolLink.style.padding = '8px 16px';
+    skoolLink.style.backgroundColor = '#7C3AED';
+    skoolLink.style.color = '#ffffff';
+    skoolLink.style.borderRadius = '4px';
+    skoolLink.style.fontWeight = 'bold';
+    skoolLink.style.whiteSpace = 'nowrap';
+    skoolLink.style.display = 'inline-block';
+    skoolLink.style.minWidth = 'fit-content';
+    skoolLink.setAttribute('target', '_blank');
+
     const supportText = supportDiv.createEl('span', {
       text: 'If you find this plugin helpful, please consider supporting its development!'
     });
