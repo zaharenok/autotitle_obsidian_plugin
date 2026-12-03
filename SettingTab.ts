@@ -15,7 +15,7 @@ export class AutoTitleSettingTab extends PluginSettingTab {
 
     containerEl.empty();
 
-    containerEl.createEl('h2', { text: 'AutoTitle – Settings' });
+    new Setting(containerEl).setName('AutoTitle – Settings').setHeading();
 
     // OpenAI API Key
     new Setting(containerEl)
@@ -182,16 +182,13 @@ export class AutoTitleSettingTab extends PluginSettingTab {
         }));
 
     // Duplication Handling Section
-    containerEl.createEl('h3', { text: 'Duplication Handling' });
+    new Setting(containerEl).setName('Duplication Handling').setHeading();
 
     containerEl.createEl('p', {
       text: 'This plugin prevents duplicate titles from appearing both in the note title and content. Use the commands below to fix existing notes with duplicate titles.'
     });
     
-    const duplicationButtons = containerEl.createDiv();
-    duplicationButtons.style.display = 'flex';
-    duplicationButtons.style.gap = '10px';
-    duplicationButtons.style.marginTop = '10px';
+    const duplicationButtons = containerEl.createDiv('at-settings-actions');
     
     const fixAllButton = duplicationButtons.createEl('button', { text: 'Fix All Notes' });
     fixAllButton.onclick = async () => {
@@ -204,7 +201,7 @@ export class AutoTitleSettingTab extends PluginSettingTab {
     };
 
     // Excluded Notes section
-    containerEl.createEl('h3', { text: 'Excluded Notes' });
+    new Setting(containerEl).setName('Excluded Notes').setHeading();
     containerEl.createEl('p', {
       text: 'Add note names (without extension) that should never trigger auto-generation. For example: "HOME", "Daily Notes", "Template"'
     });
@@ -223,19 +220,17 @@ export class AutoTitleSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           });
         textArea.inputEl.rows = 4;
-        textArea.inputEl.style.width = '100%';
-        textArea.inputEl.style.minHeight = '80px';
+        textArea.inputEl.addClass('at-textarea-wide');
         return textArea;
       });
 
     // Reset rejected files section
-    containerEl.createEl('h3', { text: 'Auto-generation Control' });
+    new Setting(containerEl).setName('Auto-generation Control').setHeading();
     containerEl.createEl('p', {
       text: "When you reject title suggestions, those notes are remembered and won't show auto-generation prompts again. Use the button below to reset this list and allow auto-generation for all notes again."
     });
     
-    const resetRejectedDiv = containerEl.createDiv();
-    resetRejectedDiv.style.marginTop = '10px';
+    const resetRejectedDiv = containerEl.createDiv('at-reset-row');
     
     const resetRejectedButton = resetRejectedDiv.createEl('button', { text: 'Reset Rejected Files' });
     resetRejectedButton.onclick = () => {
@@ -248,13 +243,11 @@ export class AutoTitleSettingTab extends PluginSettingTab {
       const countSpan = resetRejectedDiv.createEl('span', { 
         text: ` (${rejectedCount} files currently rejected)` 
       });
-      countSpan.style.marginLeft = '10px';
-      countSpan.style.color = 'var(--text-muted)';
-      countSpan.style.fontSize = '0.9em';
+      countSpan.addClass('at-rejected-count');
     }
 
     // Info
-    containerEl.createEl('h3', { text: 'Usage' });
+    new Setting(containerEl).setName('Usage').setHeading();
 
     containerEl.createEl('p').createEl('strong', { text: 'Hotkeys:' });
     const hotkeysList = containerEl.createEl('ul');
@@ -285,62 +278,33 @@ export class AutoTitleSettingTab extends PluginSettingTab {
     usageList.createEl('li', { text: 'Confirm or reject the suggested title' });
 
     // Support Section
-    containerEl.createEl('h3', { text: 'Support the Developer' });
-    const supportDiv = containerEl.createDiv();
-    supportDiv.style.display = 'flex';
-    supportDiv.style.gap = '15px';
-    supportDiv.style.alignItems = 'center';
-    supportDiv.style.marginTop = '10px';
+    new Setting(containerEl).setName('Support the Developer').setHeading();
+    const supportDiv = containerEl.createDiv('at-support-row');
     
     const githubLink = supportDiv.createEl('a', {
       text: '⭐ GitHub',
       href: 'https://github.com/zaharenok'
     });
-    githubLink.style.textDecoration = 'none';
-    githubLink.style.padding = '8px 16px';
-    githubLink.style.backgroundColor = 'var(--interactive-accent)';
-    githubLink.style.color = 'var(--text-on-accent)';
-    githubLink.style.borderRadius = '4px';
-    githubLink.style.fontWeight = 'bold';
-    githubLink.style.whiteSpace = 'nowrap';
-    githubLink.style.display = 'inline-block';
-    githubLink.style.minWidth = 'fit-content';
+    githubLink.addClass('at-support-link at-support-github');
     githubLink.setAttribute('target', '_blank');
     
     const coffeeLink = supportDiv.createEl('a', {
       text: '☕ Buy Me a Coffee',
       href: 'https://buymeacoffee.com/olegzakhark'
     });
-    coffeeLink.style.textDecoration = 'none';
-    coffeeLink.style.padding = '8px 16px';
-    coffeeLink.style.backgroundColor = '#FFDD00';
-    coffeeLink.style.color = '#000';
-    coffeeLink.style.borderRadius = '4px';
-    coffeeLink.style.fontWeight = 'bold';
-    coffeeLink.style.whiteSpace = 'nowrap';
-    coffeeLink.style.display = 'inline-block';
-    coffeeLink.style.minWidth = 'fit-content';
+    coffeeLink.addClass('at-support-link at-support-coffee');
     coffeeLink.setAttribute('target', '_blank');
 
     const skoolLink = supportDiv.createEl('a', {
       text: '🎓 Skool Community',
       href: 'https://www.skool.com/ai-pays-my-bills-7018'
     });
-    skoolLink.style.textDecoration = 'none';
-    skoolLink.style.padding = '8px 16px';
-    skoolLink.style.backgroundColor = '#7C3AED';
-    skoolLink.style.color = '#ffffff';
-    skoolLink.style.borderRadius = '4px';
-    skoolLink.style.fontWeight = 'bold';
-    skoolLink.style.whiteSpace = 'nowrap';
-    skoolLink.style.display = 'inline-block';
-    skoolLink.style.minWidth = 'fit-content';
+    skoolLink.addClass('at-support-link at-support-skool');
     skoolLink.setAttribute('target', '_blank');
 
     const supportText = supportDiv.createEl('span', {
       text: 'If you find this plugin helpful, please consider supporting its development!'
     });
-    supportText.style.fontSize = '0.9em';
-    supportText.style.color = 'var(--text-muted)';
+    supportText.addClass('at-support-note');
   }
 }

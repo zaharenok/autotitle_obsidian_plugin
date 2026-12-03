@@ -133,3 +133,152 @@
   font-family: var(--font-monospace);
   font-size: 0.9em;
 }
+
+/* Settings tab: section actions and rejected-count note */
+.at-settings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.at-reset-row {
+  margin-top: 10px;
+}
+
+.at-rejected-count {
+  margin-left: 10px;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.at-textarea-wide {
+  width: 100%;
+  min-height: 80px;
+}
+
+/* Support links row in settings */
+.at-support-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.at-support-link {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: bold;
+  white-space: nowrap;
+  display: inline-block;
+  min-width: fit-content;
+}
+
+.at-support-github {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.at-support-coffee {
+  background-color: #ffdd00;
+  color: #000000;
+}
+
+.at-support-skool {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.at-support-note {
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+/* Notices with action buttons */
+.at-notice-cancel {
+  margin-left: 10px;
+}
+
+.at-notice-generate {
+  margin-left: 10px;
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.at-notice-cancel-sm {
+  margin-left: 5px;
+  white-space: nowrap;
+}
+
+.at-nowrap {
+  white-space: nowrap;
+}
+
+/* Title suggestion modal */
+.suggested-title-input {
+  width: 100%;
+  min-height: 60px;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  resize: vertical;
+  font-family: var(--font-interface);
+}
+
+.at-modal-section {
+  margin: 20px 0;
+}
+
+.at-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.at-modal-actions-wide {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.at-dropdown-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.at-dropdown-menu {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 180px;
+}
+
+.at-dropdown-menu.at-dropdown-open {
+  display: block;
+}
+
+.at-dropdown-option {
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.at-dropdown-option:hover {
+  background-color: var(--background-modifier-hover);
+}

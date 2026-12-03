@@ -1,7 +1,7 @@
 {
 	"id": "autotitle",
 	"name": "AutoTitle",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"minAppVersion": "0.15.0",
 	"description": "Automatically generate titles for your notes using OpenAI models.",
 	"author": "zaharenok",

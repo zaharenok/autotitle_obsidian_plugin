@@ -307,7 +307,7 @@ export default class AutoTitlePlugin extends Plugin {
     // Add cancel button
     const noticeEl = notice.noticeEl;
     const cancelButton = noticeEl.createEl('button', { text: 'Cancel' });
-    cancelButton.style.marginLeft = '10px';
+    cancelButton.addClass('at-notice-cancel');
     cancelButton.onclick = () => {
       if (this.typingTimer) {
         clearTimeout(this.typingTimer);
@@ -331,14 +331,7 @@ export default class AutoTitlePlugin extends Plugin {
     
     noticeEl.createEl('span', { text: texts.readyToGenerate });
     const generateButton = noticeEl.createEl('button', { text: texts.generate });
-    generateButton.style.marginLeft = '10px';
-    generateButton.style.backgroundColor = 'var(--interactive-accent)';
-    generateButton.style.color = 'var(--text-on-accent)';
-    generateButton.style.border = 'none';
-    generateButton.style.padding = '4px 8px';
-    generateButton.style.borderRadius = '3px';
-    generateButton.style.cursor = 'pointer';
-    generateButton.style.whiteSpace = 'nowrap';
+    generateButton.addClass('at-notice-generate');
     
     generateButton.onclick = () => {
       notice.hide();
@@ -346,8 +339,7 @@ export default class AutoTitlePlugin extends Plugin {
     };
     
     const cancelButton = noticeEl.createEl('button', { text: texts.cancel });
-    cancelButton.style.marginLeft = '5px';
-    cancelButton.style.whiteSpace = 'nowrap';
+    cancelButton.addClass('at-notice-cancel-sm');
     cancelButton.onclick = () => {
       notice.hide();
       // Add file to temporarily rejected list (default)
@@ -873,30 +865,15 @@ class TitleSuggestionModal extends Modal {
 
     contentEl.createEl('h2', { text: texts.suggestedTitle });
     
-    const inputContainer = contentEl.createDiv();
-    inputContainer.style.margin = '20px 0';
+    const inputContainer = contentEl.createDiv('at-modal-section');
     
     this.titleInput = inputContainer.createEl('textarea', {
       cls: 'suggested-title-input'
     });
     this.titleInput.value = this.suggestedTitle;
-    this.titleInput.style.width = '100%';
-    this.titleInput.style.minHeight = '60px';
-    this.titleInput.style.fontSize = '1.2em';
-    this.titleInput.style.fontWeight = 'bold';
-    this.titleInput.style.padding = '10px';
-    this.titleInput.style.border = '1px solid var(--background-modifier-border)';
-    this.titleInput.style.borderRadius = '4px';
-    this.titleInput.style.resize = 'vertical';
-    this.titleInput.style.fontFamily = 'var(--font-interface)';
     this.titleInput.focus();
 
-    const buttonsDiv = contentEl.createDiv({ cls: 'modal-button-container' });
-    buttonsDiv.style.display = 'flex';
-    buttonsDiv.style.gap = '8px';
-    buttonsDiv.style.justifyContent = 'flex-end';
-    buttonsDiv.style.marginTop = '20px';
-    buttonsDiv.style.flexWrap = 'wrap';
+    const buttonsDiv = contentEl.createDiv({ cls: 'modal-button-container at-modal-actions' });
 
     const regenerateButton = buttonsDiv.createEl('button', { text: texts.regenerate });
     regenerateButton.onclick = () => {
@@ -911,50 +888,20 @@ class TitleSuggestionModal extends Modal {
     };
 
     // Создаем выпадающее меню для отклонения
-    const rejectDropdown = buttonsDiv.createEl('div');
-    rejectDropdown.style.position = 'relative';
-    rejectDropdown.style.display = 'inline-block';
+    const rejectDropdown = buttonsDiv.createEl('div', { cls: 'at-dropdown-wrap' });
 
     const rejectButton = rejectDropdown.createEl('button', { text: texts.reject + ' ▼' });
-    rejectButton.style.whiteSpace = 'nowrap';
+    rejectButton.addClass('at-nowrap');
     
-    const dropdownMenu = rejectDropdown.createEl('div');
-    dropdownMenu.style.display = 'none';
-    dropdownMenu.style.position = 'absolute';
-    dropdownMenu.style.bottom = '100%';
-    dropdownMenu.style.right = '0';
-    dropdownMenu.style.backgroundColor = 'var(--background-primary)';
-    dropdownMenu.style.border = '1px solid var(--background-modifier-border)';
-    dropdownMenu.style.borderRadius = '4px';
-    dropdownMenu.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
-    dropdownMenu.style.zIndex = '1000';
-    dropdownMenu.style.minWidth = '180px';
+    const dropdownMenu = rejectDropdown.createEl('div', { cls: 'at-dropdown-menu' });
 
-    const rejectTemporaryOption = dropdownMenu.createEl('div', { text: texts.rejectTemporary });
-    rejectTemporaryOption.style.padding = '8px 12px';
-    rejectTemporaryOption.style.cursor = 'pointer';
-    rejectTemporaryOption.style.whiteSpace = 'nowrap';
-    rejectTemporaryOption.onmouseenter = () => {
-      rejectTemporaryOption.style.backgroundColor = 'var(--background-modifier-hover)';
-    };
-    rejectTemporaryOption.onmouseleave = () => {
-      rejectTemporaryOption.style.backgroundColor = 'transparent';
-    };
+    const rejectTemporaryOption = dropdownMenu.createEl('div', { text: texts.rejectTemporary, cls: 'at-dropdown-option' });
     rejectTemporaryOption.onclick = () => {
       this.close();
       this.onResult(false, undefined, 'temporary');
     };
 
-    const rejectPermanentOption = dropdownMenu.createEl('div', { text: texts.rejectPermanent });
-    rejectPermanentOption.style.padding = '8px 12px';
-    rejectPermanentOption.style.cursor = 'pointer';
-    rejectPermanentOption.style.whiteSpace = 'nowrap';
-    rejectPermanentOption.onmouseenter = () => {
-      rejectPermanentOption.style.backgroundColor = 'var(--background-modifier-hover)';
-    };
-    rejectPermanentOption.onmouseleave = () => {
-      rejectPermanentOption.style.backgroundColor = 'transparent';
-    };
+    const rejectPermanentOption = dropdownMenu.createEl('div', { text: texts.rejectPermanent, cls: 'at-dropdown-option' });
     rejectPermanentOption.onclick = () => {
       this.close();
       this.onResult(false, undefined, 'permanent');
@@ -963,13 +910,13 @@ class TitleSuggestionModal extends Modal {
     // Обработчик клика по кнопке отклонения
     rejectButton.onclick = (e) => {
       e.stopPropagation();
-      const isVisible = dropdownMenu.style.display !== 'none';
-      dropdownMenu.style.display = isVisible ? 'none' : 'block';
+      const isVisible = dropdownMenu.classList.contains('at-dropdown-open');
+      dropdownMenu.classList.toggle('at-dropdown-open', !isVisible);
     };
 
     // Закрываем меню при клике вне его
     document.addEventListener('click', () => {
-      dropdownMenu.style.display = 'none';
+      dropdownMenu.classList.remove('at-dropdown-open');
     });
 
     // Фокус на поле ввода без выделения
@@ -1034,8 +981,7 @@ class MigrationConfirmationModal extends Modal {
 
     contentEl.createEl('h2', { text: 'Fix Duplicate Titles' });
     
-    const infoDiv = contentEl.createDiv();
-    infoDiv.style.margin = '20px 0';
+    const infoDiv = contentEl.createDiv('at-modal-section');
     
     infoDiv.createEl('p', { 
       text: `Found ${this.stats.duplicated} notes with duplicate titles out of ${this.stats.total} total notes (${this.stats.percentage}%).`
@@ -1050,11 +996,7 @@ class MigrationConfirmationModal extends Modal {
       cls: 'mod-warning'
     });
 
-    const buttonsDiv = contentEl.createDiv({ cls: 'modal-button-container' });
-    buttonsDiv.style.display = 'flex';
-    buttonsDiv.style.gap = '10px';
-    buttonsDiv.style.justifyContent = 'flex-end';
-    buttonsDiv.style.marginTop = '20px';
+    const buttonsDiv = contentEl.createDiv({ cls: 'modal-button-container at-modal-actions-wide' });
 
     const confirmButton = buttonsDiv.createEl('button', { text: 'Fix Notes' });
     confirmButton.classList.add('mod-cta');
