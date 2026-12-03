@@ -16,7 +16,7 @@
 
 ## ✨ Features
 
-- 🤖 **AI-Powered Title Generation** - Leverages GPT latest models including GPT-4o and GPT-4o-mini for intelligent, contextual title creation
+- 🤖 **AI-Powered Title Generation** - Leverages current OpenAI models including GPT-6 Luna and GPT-6.2 Sol for intelligent, contextual title creation
 - 🔄 **Automatic Mode** - Suggests titles automatically as you write your notes
 - 🌍 **Multi-language Support** - Automatic language detection or manual language selection
 - ⚡ **Quick Commands** - Hotkeys for instant title generation
@@ -61,7 +61,7 @@ Copy `main.js`, `manifest.json`, and `styles.css` to your vault's `.obsidian/plu
 | Setting | Description | Default |
 |---------|-------------|---------|
 | **OpenAI API Key** | Your API key for OpenAI access | - |
-| **AI Model** | AI model for generation | gpt-4o-mini |
+| **AI Model** | AI model for generation | gpt-6-luna |
 | **Creativity Level** | Controls randomness (0.0-1.0) | 0.3 |
 | **Auto-generation** | Automatically suggest titles | Enabled |
 | **Language** | Target language for titles | Auto-detect |

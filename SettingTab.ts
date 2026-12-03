@@ -1,5 +1,6 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import AutoTitlePlugin from './main';
+import { SUPPORTED_MODELS } from './settings';
 
 export class AutoTitleSettingTab extends PluginSettingTab {
   plugin: AutoTitlePlugin;
@@ -32,17 +33,17 @@ export class AutoTitleSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName('OpenAI Model')
       .setDesc('Select the model for title generation')
-      .addDropdown(dropdown => dropdown
-        .addOption('gpt-4o', 'GPT-4o (Recommended)')
-        .addOption('gpt-4o-mini', 'GPT-4o Mini (Fast & Cost-effective)')
-        .addOption('gpt-4-turbo', 'GPT-4 Turbo')
-        .addOption('gpt-4', 'GPT-4')
-        .addOption('gpt-3.5-turbo', 'GPT-3.5 Turbo (Legacy)')
-        .setValue(this.plugin.settings.model)
-        .onChange(async (value) => {
-          this.plugin.settings.model = value;
-          await this.plugin.saveSettings();
-        }));
+      .addDropdown(dropdown => {
+        for (const [id, label] of Object.entries(SUPPORTED_MODELS)) {
+          dropdown.addOption(id, label);
+        }
+        return dropdown
+          .setValue(this.plugin.settings.model)
+          .onChange(async (value) => {
+            this.plugin.settings.model = value;
+            await this.plugin.saveSettings();
+          });
+      });
 
     // Temperature
     new Setting(containerEl)

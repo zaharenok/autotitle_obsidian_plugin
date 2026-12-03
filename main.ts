@@ -1,5 +1,5 @@
 import { App, Editor, MarkdownView, Modal, Notice, Plugin, PluginManifest, TFile } from 'obsidian';
-import { AutoTitleSettings, DEFAULT_SETTINGS } from './settings';
+import { AutoTitleSettings, DEFAULT_SETTINGS, SUPPORTED_MODELS } from './settings';
 import { AutoTitleSettingTab } from './SettingTab';
 import { generateTitle, showNotice } from './utils';
 import { TitleManager } from './TitleManager';
@@ -131,6 +131,10 @@ export default class AutoTitlePlugin extends Plugin {
 
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    // Reset models retired by OpenAI to the current default
+    if (!(this.settings.model in SUPPORTED_MODELS)) {
+      this.settings.model = DEFAULT_SETTINGS.model;
+    }
   }
 
   async saveSettings() {
