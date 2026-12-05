@@ -4,9 +4,9 @@
 
 ![AutoTitle Logo](https://img.shields.io/badge/AutoTitle-AI%20Powered-blue?style=for-the-badge&logo=obsidian)
 
-[![License](https://img.shields.io/github/license/zaharenok/obsidian-autotitle?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/github/v/release/zaharenok/obsidian-autotitle?style=flat-square)](https://github.com/zaharenok/obsidian-autotitle/releases)
-[![Downloads](https://img.shields.io/github/downloads/zaharenok/obsidian-autotitle/total?style=flat-square)](https://github.com/zaharenok/obsidian-autotitle/releases)
+[![License](https://img.shields.io/github/license/zaharenok/autotitle_obsidian_plugin?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/zaharenok/autotitle_obsidian_plugin?style=flat-square)](https://github.com/zaharenok/autotitle_obsidian_plugin/releases)
+[![Downloads](https://img.shields.io/github/downloads/zaharenok/autotitle_obsidian_plugin/total?style=flat-square)](https://github.com/zaharenok/autotitle_obsidian_plugin/releases)
 
 *Automatically generate meaningful titles for your Obsidian notes using OpenAI's GPT latest models*
 
@@ -34,8 +34,8 @@
 
 ### Method 2: Manual Installation
 ```bash
-git clone https://github.com/zaharenok/obsidian-autotitle.git
-cd obsidian-autotitle
+git clone https://github.com/zaharenok/autotitle_obsidian_plugin.git
+cd autotitle_obsidian_plugin
 npm install
 npm run build
 ```
@@ -101,7 +101,7 @@ ergonomic furniture, and minimizing distractions...
 
 ### Project Structure
 ```
-obsidian-autotitle/
+autotitle_obsidian_plugin/
 ├── main.ts              # Main plugin file
 ├── settings.ts          # Settings interface
 ├── SettingTab.ts        # Settings UI
@@ -114,8 +114,8 @@ obsidian-autotitle/
 ### Development Setup
 ```bash
 # Clone the repository
-git clone https://github.com/zaharenok/obsidian-autotitle.git
-cd obsidian-autotitle
+git clone https://github.com/zaharenok/autotitle_obsidian_plugin.git
+cd autotitle_obsidian_plugin
 
 # Install dependencies
 npm install
@@ -198,8 +198,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🤝 Support
 
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/zaharenok/obsidian-autotitle/issues)
-- 💡 **Feature Requests**: [GitHub Discussions](https://github.com/zaharenok/obsidian-autotitle/discussions)
+- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/zaharenok/autotitle_obsidian_plugin/issues)
+- 💡 **Feature Requests**: [GitHub Discussions](https://github.com/zaharenok/autotitle_obsidian_plugin/discussions)
 - 📧 **Contact**: Create an issue for any questions
 
 ## 🙏 Acknowledgments
@@ -219,7 +219,7 @@ If you find AutoTitle useful, please consider giving it a star on GitHub!
 
 **Made with ❤️ for the Obsidian community**
 
-[🏠 Homepage](https://github.com/zaharenok/obsidian-autotitle) • [📚 Documentation](https://github.com/zaharenok/obsidian-autotitle/wiki) • [🐛 Report Bug](https://github.com/zaharenok/obsidian-autotitle/issues)
+[🏠 Homepage](https://github.com/zaharenok/autotitle_obsidian_plugin) • [📚 Documentation](https://github.com/zaharenok/autotitle_obsidian_plugin/wiki) • [🐛 Report Bug](https://github.com/zaharenok/autotitle_obsidian_plugin/issues)
 
 </div>
 
