@@ -201,6 +201,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 🐛 **Bug Reports**: [GitHub Issues](https://github.com/zaharenok/autotitle_obsidian_plugin/issues)
 - 💡 **Feature Requests**: [GitHub Discussions](https://github.com/zaharenok/autotitle_obsidian_plugin/discussions)
 - 📧 **Contact**: Create an issue for any questions
+- ☕ **Buy Me a Coffee**: [Support development](https://buymeacoffee.com/olegzakhark)
+- 🎓 **Skool Community**: [AI Pays My Bills](https://www.skool.com/ai-pays-my-bills-7018)
 
 ## 🙏 Acknowledgments
 
