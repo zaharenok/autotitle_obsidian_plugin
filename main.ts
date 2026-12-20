@@ -131,6 +131,10 @@ export default class AutoTitlePlugin extends Plugin {
 
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    // Retired model aliases: preserve the user's tier choice
+    if (this.settings.model === 'gpt-6.2-astra') {
+      this.settings.model = 'gpt-6.3-astra';
+    }
     // Reset models retired by OpenAI to the current default
     if (!(this.settings.model in SUPPORTED_MODELS)) {
       this.settings.model = DEFAULT_SETTINGS.model;

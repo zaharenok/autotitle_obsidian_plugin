@@ -3,7 +3,7 @@ export const SUPPORTED_MODELS: Record<string, string> = {
   'gpt-6.2-sol': 'GPT-6.2 Sol (Recommended)',
   'gpt-6-luna': 'GPT-6 Luna (Fast & Cost-effective)',
   'gpt-6.1-terra': 'GPT-6.1 Terra',
-  'gpt-6.2-astra': 'GPT-6.2 Astra (Highest quality)'
+  'gpt-6.3-astra': 'GPT-6.3 Astra (Highest quality)'
 };
 
 export interface AutoTitleSettings {
